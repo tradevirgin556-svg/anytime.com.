@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ANYTIME Investment</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #088632, #003366);
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .container {
+    width: 95%;
+    max-width: 480px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  }
+  h2, h3, h4 { text-align: center; margin: 5px 0; }
+  input, button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 8px;
+  }
+  button {
+    background: #0074D9;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  button:hover { background: #005fa3; }
+  .hidden { display: none; }
+
+  .tab {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+  }
+  .tab button { flex: 1; margin: 2px; font-size: 14px; }
+
+  .box {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 10px 0;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+  }
+
+  .job {
+    background: rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 10px;
+    margin: 8px 0;
+  }
+
+  ul.refList {
+    list-style: none;
+    padding: 0;
+  }
+  ul.refList li {
+    background: rgba(255,255,255,0.1);
+    margin: 5px 0;
+    padding: 8px;
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  /* Professional Summary Boxes */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .summary-box {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    text-align: center;
+    padding: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease, background 0.3s ease;
+  }
+
+  .summary-box:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .summary-box h4 {
+    margin: 5px 0;
+    font-size: 15px;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+
+  .summary-box p {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #00ff9d;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Register -->
+  <div id="registerPage">
+    <h2>Register Account with ANYTIME INVESTMENT</h2>
+    <input type="text" id="regName" placeholder="Full Name">
+    <input type="text" id="regPhone" placeholder="Phone Number">
+    <input type="password" id="regPass" placeholder="Password">
+    <input type="text" id="regRef" placeholder="Referral (optional)">
+    <button onclick="register()">Register</button>
+    <p style="text-align:center">Already have an account?
+      <a href="#" onclick="showLogin()">Login</a></p>
+  </div>
+
+  <!-- Login -->
+  <div id="loginPage" class="hidden">
+    <h2>Login</h2>
+    <input type="text" id="logPhone" placeholder="Phone Number">
+    <input type="password" id="logPass" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p style="text-align:center">No account?
+      <a href="#" onclick="showRegister()">Register</a></p>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="hidden">
+    <h2>Welcome <span id="userName"></span></h2>
+
+    <div class="box">
+      <h3>ANYTIME INVESTMENT DASHBOARD</h3>
+      <div class="summary-grid">
+        <div class="summary-box">
+          <h4>Balance</h4>
+          <p>UGX <span id="userBal">0</span></p>
+        </div>
+        <div class="summary-box">
+          <h4>Daily Profits</h4>
+          <p>UGX <span id="dailyEarnings">0</span></p>
+        </div>
+        <div class="summary-box">
+          <h4>Total Earnings</h4>
+          <p>UGX <span id="totalEarnings">0</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab">
+      <button onclick="showSection('deposit')">Deposit</button>
+      <button onclick="showSection('withdraw')">Withdraw</button>
+      <button onclick="showSection('invest')">Invest</button>
+    </div>
+
+    <div class="box">
+      <h3>Your Referral Link</h3>
+      <input type="text" id="referralLink" readonly>
+      <button onclick="copyReferral()">Copy Link</button>
+    </div>
+
+    <div class="box">
+      <h3>Referrals Under You</h3>
+      <ul id="referralList" class="refList">
+        <li>No referrals yet.</li>
+      </ul>
+    </div>
+
+    <!-- Deposit -->
+    <div id="deposit" class="hidden box">
+      <h3>Deposit</h3>
+      <p>Send money to <b>0743351176</b><br>Names: Sharon kwizera namugerwa<br>or 0394765652 (Amaan Lawrence)</p>
+      <input type="number" id="depAmount" placeholder="Amount (UGX)">
+      <input type="text" id="depTid" placeholder="Transaction ID">
+      <button onclick="deposit()">Submit ID</button>
+    </div>
+
+    <!-- Withdraw -->
+    <div id="withdraw" class="hidden box">
+      <h3>Withdraw</h3>
+      <input type="number" id="wdAmount" placeholder="Amount (UGX)">
+      <input type="text" id="wdPhone" placeholder="Phone Number">
+      <input type="text" id="wdName" placeholder="Name">
+      <button onclick="withdraw()">Request Withdraw</button>
+    </div>
+
+    <!-- Invest -->
+    <div id="invest" class="hidden box">
+      <h3>Choose Investment Plan</h3>
+      <div class="job"><h4>S1-Job</h4><p>UGX 10,000</p><button onclick="investNow(10000)">Invest Now</button></div>
+      <div class="job"><h4>S2-Job</h4><p>UGX 20,000</p><button onclick="investNow(20000)">Invest Now</button></div>
+      <div class="job"><h4>S3-Job</h4><p>UGX 30,000</p><button onclick="investNow(30000)">Invest Now</button></div>
+      <div class="job"><h4>S4-Job</h4><p>UGX 40,000</p><button onclick="investNow(40000)">Invest Now</button></div>
+      <div class="job"><h4>S5-Job</h4><p>UGX 50,000</p><button onclick="investNow(50000)">Invest Now</button></div>
+      <div class="job"><h4>S6-Job</h4><p>UGX 60,000</p><button onclick="investNow(60000)">Invest Now</button></div>
+      <div class="job"><h4>S7-Job</h4><p>UGX 100,000</p><button onclick="investNow(100000)">Invest Now</button></div>
+      <div class="job"><h4>S8-Job</h4><p>UGX 150,000</p><button onclick="investNow(150000)">Invest Now</button></div>
+      <div class="job"><h4>S9-Job</h4><p>UGX 400,000</p><button onclick="investNow(400000)">Invest Now</button></div>
+    </div>
+
+    <div style="text-align:center;margin-top:15px;">
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="adminPage" class="hidden">
+    <h2>Admin Panel</h2>
+    <div class="box">
+      <h3>Pending Withdrawals</h3>
+      <ul id="withdrawList" class="refList">
+        <li>No pending withdrawals.</li>
+      </ul>
+    </div>
+    <div style="text-align:center;">
+      <button onclick="logout()">Logout Admin</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let users = JSON.parse(localStorage.getItem("users") || "{}");
+  let withdrawals = JSON.parse(localStorage.getItem("withdrawals") || "[]");
+  let currentUser = null;
+
+  function showLogin(){registerPage.classList.add("hidden");loginPage.classList.remove("hidden");}
+  function showRegister(){loginPage.classList.add("hidden");registerPage.classList.remove("hidden");}
+
+  function register(){
+    const name=regName.value.trim(), phone=regPhone.value.trim(), pass=regPass.value, ref=regRef.value.trim();
+    if(!name||!phone||!pass)return alert("Please fill all fields");
+    if(users[phone])return alert("Account already exists");
+    users[phone]={name,phone,pass,balance:0,totalEarnings:0,lastEarning:Date.now(),referrer:ref||null,referrals:[]};
+    if(ref && users[ref]) users[ref].referrals.push(phone);
+    localStorage.setItem("users",JSON.stringify(users));
+    alert("Registered successfully! Now login.");
+    showLogin();
+  }
+
+  function login(){
+    const phone=logPhone.value.trim(), pass=logPass.value;
+    if(phone==="kwireza" && pass==="lawrence"){showAdmin();return;}
+    if(!users[phone])return alert("Account not found");
+    if(users[phone].pass!==pass)return alert("Wrong password");
+    currentUser=phone;
+    showDashboard();
+  }
+
+  function showDashboard(){
+    registerPage.classList.add("hidden");
+    loginPage.classList.add("hidden");
+    adminPage.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    updateUI();
+  }
+
+  function showAdmin(){
+    registerPage.classList.add("hidden");
+    loginPage.classList.add("hidden");
+    dashboard.classList.add("hidden");
+    adminPage.classList.remove("hidden");
+    updateWithdrawals();
+  }
+
+  function updateUI(){
+    const user=users[currentUser];
+    const now = Date.now();
+    const daysPassed = Math.floor((now - user.lastEarning) / (1000*60*60*24));
+    if(daysPassed > 0){
+      const rate = 0.02;
+      const earnings = Math.floor(user.balance * rate * daysPassed);
+      user.balance += earnings;
+      user.totalEarnings += earnings;
+      user.lastEarning = now;
+      localStorage.setItem("users",JSON.stringify(users));
+    }
+    userName.textContent=user.name;
+    userBal.textContent=user.balance.toLocaleString();
+    dailyEarnings.textContent=Math.floor(user.balance * 0.02).toLocaleString();
+    totalEarnings.textContent=(user.totalEarnings||0).toLocaleString();
+    // Updated referral link for GitHub Pages
+    const currentUrl = window.location.origin + window.location.pathname;
+    referralLink.value = `${currentUrl}?ref=${currentUser}`;
+    updateReferrals();
+  }
+
+  function updateReferrals(){
+    const user=users[currentUser];
+    const refBox=document.getElementById("referralList");
+    refBox.innerHTML="";
+    if(user.referrals && user.referrals.length>0){
+      user.referrals.forEach(p=>{
+        const li=document.createElement("li");
+        li.textContent=users[p]?.name ? users[p].name+" ("+p+")" : p;
+        refBox.appendChild(li);
+      });
+    } else refBox.innerHTML="<li>No referrals yet.</li>";
+  }
+
+  function showSection(id){
+    ["deposit","withdraw","invest"].forEach(s=>document.getElementById(s).classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+  }
+
+  function deposit(){
+    const amt=parseInt(depAmount.value), tid=depTid.value.trim();
+    if(!amt||!tid)return alert("Fill amount and Transaction ID");
+    alert("Deposit submitted! Admin will credit your account soon.");
+    depAmount.value=depTid.value="";
+  }
+
+  function withdraw(){
+    const amt=parseInt(wdAmount.value), phone=wdPhone.value.trim(), name=wdName.value.trim();
+    const user=users[currentUser];
+    if(!amt||!phone||!name)return alert("Fill all fields");
+    if(amt<4000)return alert("Minimum withdrawal is 4,000 UGX");
+    if(amt>user.balance)return alert("Insufficient balance");
+    user.balance-=amt;
+    withdrawals.push({name:user.name, phone:user.phone, amount:amt, toPhone:phone, toName:name, time:new Date().toLocaleString()});
+    localStorage.setItem("users",JSON.stringify(users));
+    localStorage.setItem("withdrawals",JSON.stringify(withdrawals));
+    alert("Withdrawal request sent! Admin will review soon.");
+    wdAmount.value=wdPhone.value=wdName.value="";
+    updateUI();
+  }
+
+  function investNow(price){
+    const user=users[currentUser];
+    if(user.balance<price)return alert("Insufficient balance!");
+    user.balance-=price;
+    localStorage.setItem("users",JSON.stringify(users));
+    alert("Investment successful! You’ll earn daily returns.");
+    updateUI();
+  }
+
+  function copyReferral(){
+    referralLink.select();
+    document.execCommand("copy");
+    alert("Referral link copied!");
+  }
+
+  function logout(){
+    currentUser=null;
+    dashboard.classList.add("hidden");
+    adminPage.classList.add("hidden");
+    showLogin();
+  }
+
+  function updateWithdrawals(){
+    const list=document.getElementById("withdrawList");
+    list.innerHTML="";
+    if(withdrawals.length===0){
+      list.innerHTML="<li>No pending withdrawals.</li>";
+      return;
+    }
+    withdrawals.forEach(w=>{
+      const li=document.createElement("li");
+      li.textContent=`${w.name} (${w.phone}) → ${w.toName} (${w.toPhone}) - UGX ${w.amount.toLocaleString()} on ${w.time}`;
+      list.appendChild(li);
+    });
+  }
+</script>
+</body>
+</html>
